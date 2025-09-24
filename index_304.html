@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VCE Literature Question Randomizer (304 Pages)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 sm:p-8 text-center">
+        <!-- Header -->
+        <h1 class="text-2xl sm:text-3xl font-bold text-indigo-600 dark:text-indigo-400 mb-2">VCE Literature Randomizer (304-Page Text)</h1>
+        <p class="text-gray-600 dark:text-gray-400 mb-6">Click the button to generate a new practice question.</p>
+
+        <!-- Generated Question Display -->
+        <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-6 mb-6 text-left space-y-4">
+            <div>
+                <h2 class="font-bold text-lg text-gray-700 dark:text-gray-300">Your Random Passage:</h2>
+                <p class="text-2xl font-semibold text-indigo-500">Page <span id="page-number">...</span></p>
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-600 pt-4">
+                <h2 class="font-bold text-lg mb-2 text-gray-700 dark:text-gray-300">Your Questions:</h2>
+                <p class="font-semibold">Question 1 (6 marks)</p>
+                <p class="mb-4 ml-4 text-gray-600 dark:text-gray-400">Explore the significance of the passage on your selected page in the text.</p>
+
+                <p class="font-semibold">Question 2 (14 marks)</p>
+                <p class="ml-4 text-gray-600 dark:text-gray-400">
+                    Using the passage as a focus, discuss the ways in which the concept of <strong class="text-indigo-600 dark:text-indigo-400" id="key-concept">...</strong> is endorsed, challenged and/or marginalised by the text.
+                </p>
+            </div>
+        </div>
+
+        <!-- Button -->
+        <button id="generate-btn" class="w-full sm:w-auto bg-indigo-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-300 dark:focus:ring-indigo-800 transition-all duration-300 ease-in-out transform hover:scale-105">
+            Generate New Question
+        </button>
+    </div>
+
+    <script>
+        const keyConcepts = [
+            'Acceptance', 'Accountability', 'Adaptability', 'Addressing the past', 'Appearances', 
+            'The artistic imagination', 'Authenticity', 'Authority', 'Beauty', 'Belief', 'Captivity', 
+            'Change', 'Civilisation', 'Commitment', 'Communal joy', 'Compassion', 'Compromise', 
+            'Connectedness', 'Consumerism', 'Control', 'Danger', 'Deceit', 'Deception', 'Despair', 
+            'Duality', 'Duty', 'Education', 'Empowerment', 'Endurance', 'Entitlement', 
+            'Environmental management', 'Expectation', 'Exploitation', 'Exploration', 'Fairness', 
+            'Faith', 'Family', 'Family connection', 'Fear', 'Freedom', 'Free will', 'Gender', 
+            'Happiness', 'Home', 'Honesty', 'Honouring', 'Honouring the past', 'Hope', 
+            'Human relationships with nature', 'Hypocrisy', 'Identity', 'Idleness', 'Ignorance', 
+            'Independence', 'Isolation', 'The journey', 'Judgement', 'Justice', 'Kindness', 
+            'Language', 'Liberation', 'Life and death', 'Longing', 'Loss', 'Love', 'Memory', 
+            'The modern world', 'Mortality', 'Mythmaking', 'The natural world', 'Objective truth', 
+            'Obsession', 'Oppression', 'The passing of time', 'The pastoral', 'Perception', 
+            'Persecution', 'Power', 'Prejudice', 'Privilege', 'Racism', 'Reality', 'Reconciliation', 
+            'Regret', 'Reputation', 'Responsibility', 'Romantic love', 'Self-determination', 
+            'Self-perception', 'Shared humanity', 'Social expectations', 'Spiritual connection', 
+            'Storytelling', 'Strength', 'Survival', 'Truth', 'Truthfulness', 'Uncertainty', 'Valour', 
+            'Violence', 'Wonder'
+        ];
+
+        const conceptElement = document.getElementById('key-concept');
+        const pageElement = document.getElementById('page-number');
+        const generateBtn = document.getElementById('generate-btn');
+
+        function generateRandomQuestion() {
+            // Get a random key concept
+            const randomConceptIndex = Math.floor(Math.random() * keyConcepts.length);
+            const randomConcept = keyConcepts[randomConceptIndex];
+
+            // Get a random page number between 1 and 304
+            const randomPageNumber = Math.floor(Math.random() * 304) + 1;
+
+            // Update the HTML
+            conceptElement.textContent = randomConcept;
+            pageElement.textContent = randomPageNumber;
+        }
+
+        // Generate a question when the button is clicked
+        generateBtn.addEventListener('click', generateRandomQuestion);
+
+        // Generate an initial question on page load
+        window.onload = generateRandomQuestion;
+    </script>
+</body>
+</html>
